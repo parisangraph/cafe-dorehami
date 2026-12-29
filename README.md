@@ -1,11 +1,79 @@
-<div align="center">
+# وب‌اپلیکیشن کافه «دورهمی»
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+وب‌سایت رسمی، منوی دیجیتال، سیستم سفارش‌گیری و صدور فاکتور (چاپ A4 و فیش حرارتی) و پنل مدیریت فروش کافه **دورهمی** — کاملاً فارسی، راست‌چین (RTL) و آماده اجرا هم در محیط محلی و هم روی **Cloudflare Pages + Cloudflare D1**.
 
-  <h1>Built with AI Studio</h2>
+## امکانات کلیدی
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **ویترین و منوی کافه**: صفحه اصلی گرم و مینیمال، ۶ دسته‌بندی تصویری، ۴۲ محصول نمونه با قیمت‌های قابل ویرایش، جستجو و فیلتر سریع، انتخاب اندازه/افزودنی و سبد سفارش.
+- **سیستم سفارش‌گیری و صدور فاکتور**: محیط دو ستونه برای انتخاب محصولات و ساخت فاکتور زنده، محاسبه دقیق عدد صحیح (بدون خطای گرد کردن)، تخفیف درصدی یا مبلغ ثابت، مالیات و هزینه خدمات اختیاری (پیش‌فرض غیرفعال)، ذخیره نسخه ثابت قیمت در لحظه ثبت سفارش، چاپ **A4** و **فیش حرارتی ۸۰ میلی‌متری** و ذخیره PDF.
+- **پنل مدیریت اختصاصی**: احراز هویت امن با رمز هش‌شده (`scrypt` در محیط محلی و `PBKDF2 SHA-256` در Cloudflare Workers)، مدیریت کامل محصولات و تغییر سریع قیمت، مدیریت وضعیت سفارش‌ها، گزارش فروش روزانه/هفتگی/ماهانه/بازه دلخواه و ویرایش کامل اطلاعات کافه.
+- **مدیریت متمرکز تصاویر**: تمامی مسیرهای تصاویر در فایل `src/data/images.ts` متمرکز شده‌اند و هر تصویر از طریق پنل مدیریت نیز قابل جایگزینی با آدرس دلخواه است.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## ساختار پروژه
 
-</div>
+- `src/components/` — اجزای رابط کاربری (هدر، فوتر، سبد سفارش، فاکتور چاپی، فرم‌های مدیریت)
+- `src/pages/` — صفحات خانه، منو، سفارش‌گیری و صدور فاکتور، درباره ما و پنل مدیریت
+- `src/data/` — داده‌های اولیه منو (`seed.ts`) و فایل متمرکز تصاویر (`images.ts`)
+- `src/services/` — کلاینت ارتباط با API (`api.ts`)
+- `src/utils/` — محاسبات دقیق فاکتور (`pricing.ts`) و قالب‌بندی فارسی/تاریخ شمسی (`format.ts`)
+- `src/types/` — تعاریف TypeScript
+- `server/` و `server.ts` — سرور محلی توسعه با ذخیره‌سازی دائمی در فایل JSON
+- `functions/api/[[route]].ts` — Cloudflare Pages Functions متصل به D1
+- `migrations/0001_initial.sql` — ساخت جداول دیتابیس D1
+- `migrations/0002_seed.sql` — ورود داده‌های اولیه ۴۲ محصول و تنظیمات
+- `wrangler.toml` — تنظیمات انتشار و اتصال دیتابیس Cloudflare D1
+
+## اجرای محلی
+
+```bash
+npm install
+npm run dev
+```
+
+برنامه روی آدرس `http://localhost:3000` اجرا می‌شود.
+
+## متغیرهای محیطی (`.env.example`)
+
+| نام متغیر | کاربرد | الزامی؟ |
+| --- | --- | --- |
+| `ADMIN_PASSWORD` | رمز عبور مدیر پنل کافه. اگر خالی باشد، در اولین ورود به پنل مدیریت فرم **راه‌اندازی اولیه حساب مدیر** نمایش داده می‌شود و پس از تنظیم قفل می‌گردد. | اختیاری (در محیط تولید توصیه می‌شود) |
+| `ADMIN_SESSION_SECRET` | کلید تصادفی طولانی برای امضای نشست‌ها در محیط تولید. | اختیاری در توسعه محلی |
+
+> **نکته امنیتی**: پیش از انتشار عمومی سایت، حتماً متغیر `ADMIN_PASSWORD` را در تنظیمات پروژه ثبت کنید یا در اولین ورود رمز مدیر خود را تنظیم نمایید.
+
+## راهنمای اتصال GitHub به Cloudflare Pages و دیتابیس D1
+
+### ۱. ارسال کد به GitHub
+مخزن GitHub بسازید و فایل‌های پروژه را به آن Push کنید.
+
+### ۲. ساخت دیتابیس Cloudflare D1
+در ترمینال خود وارد حساب Cloudflare شوید و دیتابیس را بسازید:
+
+```bash
+npx wrangler login
+npx wrangler d1 create dorehami-db
+```
+
+مقدار `database_id` دریافتی را در فایل `wrangler.toml` جایگزین عبارت `REPLACE_WITH_YOUR_D1_DATABASE_ID` کنید.
+
+### ۳. اجرای Migrationها روی D1
+
+```bash
+npx wrangler d1 execute dorehami-db --remote --file=./migrations/0001_initial.sql
+npx wrangler d1 execute dorehami-db --remote --file=./migrations/0002_seed.sql
+```
+
+### ۴. انتشار در Cloudflare Pages
+1. در داشبورد Cloudflare به بخش **Workers & Pages → Create → Pages → Connect to Git** بروید.
+2. مخزن GitHub پروژه کافه دورهمی را انتخاب کنید.
+3. تنظیمات Build را به‌صورت زیر وارد کنید:
+   - **Framework preset**: `Vite`
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+4. پس از اولین Build، از مسیر **Settings → Bindings → Add → D1 database** یک اتصال با نام `DB` به دیتابیس `dorehami-db` اضافه کنید.
+5. از مسیر **Settings → Variables and Secrets** متغیرهای `ADMIN_PASSWORD` و `ADMIN_SESSION_SECRET` را به‌صورت **Secret** ثبت کنید.
+6. یک بار دیگر **Retry deployment** را بزنید تا تغییرات اعمال شوند.
+
+## جایگزینی تصاویر با عکس‌های اختصاصی کافه
+
+برای استفاده از عکس‌های واقعی کافه خودتان، تصاویر را در پوشه `public/images/` قرار دهید و مسیرهای فایل `src/data/images.ts` را به `/images/نام-فایل.jpg` تغییر دهید. همچنین می‌توانید تصویر هر محصول را مستقیماً از پنل مدیریت ویرایش کنید.

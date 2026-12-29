@@ -1,0 +1,12 @@
+name = "dorehami-cafe"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+# اتصال پایگاه داده Cloudflare D1
+# پس از ساخت دیتابیس با دستور: npx wrangler d1 create dorehami-db
+# مقدار database_id دریافتی را در خط زیر جایگزین کنید.
+[[d1_databases]]
+binding = "DB"
+database_name = "dorehami-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"

@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --color-cream: #f5f1e9;
+  --color-warm-white: #fcfaf6;
+  --color-sand: #eae3d5;
+  --color-coffee: #8c7058;
+  --color-espresso: #3d3027;
+  --color-olive: #334536;
+  --color-ink: #292722;
+  --color-muted: #756b60;
+}
+
+:root {
+  --bg-canvas: #f5f1e9;
+  --bg-secondary: #efeae0;
+  --bg-card: #fcfaf6;
+  --bg-surface: #eae3d5;
+  --bg-surface-soft: #f5f1e9;
+  --bg-surface-hover: #dfd5c2;
+  --bg-input: #f5f1e9;
+  --bg-header: rgba(252, 250, 246, 0.95);
+  --bg-footer: #3d3027;
+  --bg-bar-dark: #3d3027;
+
+  --brand-olive: #334536;
+  --brand-olive-hover: #28372b;
+  --brand-olive-light: #334536;
+  --brand-brown: #8c7058;
+  --accent-gold: #334536;
+  --accent-link: #334536;
+
+  --text-primary: #292722;
+  --text-heading: #3d3027;
+  --text-secondary: #5a5046;
+  --text-muted: #756b60;
+  --text-subtle: #8c8175;
+  --text-on-olive: #fcfaf6;
+  --text-on-active-tab: #fcfaf6;
+  --text-on-footer: #f5f1e9;
+  --price-text: #3d3027;
+  --price-accent: #334536;
+
+  --border-subtle: #e5ded2;
+  --border-strong: #d8cebc;
+  --card-shadow: 0 2px 12px rgba(61, 48, 39, 0.04);
+  --card-shadow-hover: 0 10px 28px rgba(61, 48, 39, 0.08);
+
+  --status-ok-bg: #e6efe7;
+  --status-ok-text: #28442e;
+  --status-err-bg: #f8eae7;
+  --status-err-text: #8b3a2b;
+
+  --chart-bar-primary: #334536;
+  --chart-bar-secondary: #8c7058;
+
+  /* پترن خطوط ارگانیک در حالت روز — واضح‌تر و خواناتر روی پس‌زمینه کرم */
+  --pattern-stroke-1: #8c7058;
+  --pattern-stroke-2: #a08368;
+  --pattern-stroke-3: #b09479;
+  --pattern-opacity-scale: 1;
+
+  --scroll-track: #f5f1e9;
+  --scroll-thumb: #cfc5b4;
+  --scroll-thumb-hover: #8c7058;
+  color-scheme: light;
+}
+
+/* پالت حالت شب برگرفته از ترکیب اسپرسو تیره، مس گرم، زیتونی جنگلی و کرم پارشمنت */
+.dark {
+  --bg-canvas: #1a1411;
+  --bg-secondary: #211915;
+  --bg-card: #241c17;
+  --bg-surface: #2f241d;
+  --bg-surface-soft: #1f1713;
+  --bg-surface-hover: #3a2d24;
+  --bg-input: #1b1511;
+  --bg-header: rgba(26, 20, 17, 0.94);
+  --bg-footer: #120d0b;
+  --bg-bar-dark: #2c382a;
+
+  --brand-olive: #c28558;
+  --brand-olive-hover: #d19568;
+  --brand-olive-light: #d4a06e;
+  --brand-brown: #b87b50;
+  --accent-gold: #d4a06e;
+  --accent-link: #d4a06e;
+
+  --text-primary: #f2e8d8;
+  --text-heading: #f2e8d8;
+  --text-secondary: #d4c5b2;
+  --text-muted: #ac9b87;
+  --text-subtle: #8d7d6a;
+  --text-on-olive: #1a1411;
+  --text-on-active-tab: #1a1411;
+  --text-on-footer: #f2e8d8;
+  --price-text: #d9a875;
+  --price-accent: #d9a875;
+
+  --border-subtle: #3c2f26;
+  --border-strong: #514034;
+  --card-shadow: 0 6px 24px rgba(0, 0, 0, 0.34);
+  --card-shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  --status-ok-bg: #263325;
+  --status-ok-text: #bdd0ab;
+  --status-err-bg: #3d221d;
+  --status-err-text: #f1b5a7;
+
+  --chart-bar-primary: #c28558;
+  --chart-bar-secondary: #6d8164;
+
+  /* پترن خطوط ارگانیک در حالت شب — مس گرم، قهوه‌ای روشن و سبز زیتونی محو */
+  --pattern-stroke-1: #c28558;
+  --pattern-stroke-2: #a98664;
+  --pattern-stroke-3: #7f9473;
+  --pattern-opacity-scale: 1;
+
+  --scroll-track: #1a1411;
+  --scroll-thumb: #3c2f26;
+  --scroll-thumb-hover: #c28558;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Smooth theme transition on major structural surfaces */
+.theme-surface {
+  transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tabular-nums-fa {
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Soft minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Print Styles for A4 & Thermal 80mm Invoices — ALWAYS crisp white paper */
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-invoice-root {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-invoice-root.thermal-mode {
+    width: 76mm !important;
+    max-width: 76mm !important;
+    margin: 0 auto !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+
+  .print-invoice-root.a4-mode {
+    width: 100% !important;
+    max-width: 194mm !important;
+    margin: 0 auto !important;
+  }
+}
