@@ -93,6 +93,14 @@ export function AdminPage({
       );
   }, []);
 
+  useEffect(() => {
+    if (!authStatus?.authenticated) return;
+    api
+      .getOrders()
+      .then(onOrdersChanged)
+      .catch(() => onNotify('دریافت سفارش‌ها ناموفق بود.', 'error'));
+  }, [authStatus?.authenticated]);
+
   const loadSales = async (range: string, from?: string, to?: string) => {
     setLoadingReport(true);
     try {
