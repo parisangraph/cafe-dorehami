@@ -11,5 +11,5 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "dorehami-db"
-database_id = "PASTE_DATABASE_ID_HERE"
+database_id = "2707464c-7ca5-42a0-bc32-e56d294ac4e7"
 migrations_dir = "migrations"
